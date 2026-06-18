@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card">
+    <h2>Tạo phiên học mới</h2>
+    <form method="post" action="{{ url_for('create_session') }}" class="grid-form">
+        <label>
+            Môn học
+            <input type="text" name="mon_hoc" value="Nhập môn Trí tuệ nhân tạo">
+        </label>
+
+        <label>
+            Lớp
+            <input type="text" name="lop" value="DHKL18A2">
+        </label>
+
+        <label>
+            Giờ bắt đầu
+            <input type="datetime-local" name="start_time">
+        </label>
+
+        <label>
+            Thời lượng tiết học, phút
+            <input type="number" name="duration_minutes" value="45" min="1">
+        </label>
+
+        <label>
+            Thời gian điểm danh đầu giờ, phút
+            <input type="number" name="checkin_minutes" value="10" min="1">
+        </label>
+
+        <label>
+            Phút kiểm tra định kỳ
+            <input type="number" name="periodic_minutes" value="25" min="1">
+        </label>
+
+        <button class="btn" type="submit">Tạo link điểm danh</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Trạng thái nhận diện</h2>
+    {% if engine_status.ready %}
+        <p class="success">Đã sẵn sàng nhận diện.</p>
+        <p>
+            Số vector: <b>{{ engine_status.so_vector_trong_database }}</b> |
+            Số sinh viên: <b>{{ engine_status.so_sinh_vien }}</b> |
+            Threshold: <b>{{ engine_status.threshold }}</b> |
+            Margin: <b>{{ engine_status.margin }}</b>
+        </p>
+    {% else %}
+        <p class="warning">Web vẫn chạy được, nhưng phần nhận diện thật chưa sẵn sàng.</p>
+        <ul>
+            {% for err in engine_status.errors %}
+                <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+        <p>
+            Cần có:
+            <code>models/onnx/face_detection_yunet_2023mar.onnx</code>,
+            <code>models/onnx/face_recognition_sface_2021dec.onnx</code>,
+            <code>models/database/face_database.npz</code>.
+        </p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('reload_engine') }}">
+        <button class="btn btn-secondary" type="submit">Tải lại model/database</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Các phiên học đã tạo</h2>
+    {% if sessions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phiên</th>
+                        <th>Môn</th>
+                        <th>Lớp</th>
+                        <th>Bắt đầu</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for phien_id, s in sessions %}
+                    <tr>
+                        <td>{{ phien_id }}</td>
+                        <td>{{ s.mon_hoc }}</td>
+                        <td>{{ s.lop }}</td>
+                        <td>{{ s.start_time }}</td>
+                        <td><a class="btn btn-small" href="{{ url_for('teacher_session', phien_id=phien_id) }}">Mở</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Chưa có phiên học nào.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

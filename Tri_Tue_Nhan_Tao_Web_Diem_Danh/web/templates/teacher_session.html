@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card">
+    <h2>Phiên học: {{ session_info.mon_hoc }}</h2>
+
+    <div class="info-grid">
+        <div><b>Lớp:</b> {{ session_info.lop }}</div>
+        <div><b>Thời lượng:</b> {{ session_info.duration_minutes }} phút</div>
+        <div><b>Điểm danh đầu giờ:</b> {{ session_info.checkin_minutes }} phút</div>
+        <div><b>Kiểm tra định kỳ:</b> phút {{ session_info.periodic_minutes }}</div>
+        <div><b>Bắt đầu:</b> {{ session_info.start_time }}</div>
+        <div><b>Hạn điểm danh đầu giờ:</b> {{ checkin_deadline }}</div>
+        <div><b>Kết thúc:</b> {{ end_time }}</div>
+        <div><b>Trạng thái:</b> {{ status }}</div>
+    </div>
+
+    <h3>Link gửi cho sinh viên</h3>
+    <div class="copy-box">
+        <input id="studentLink" value="{{ student_link }}" readonly>
+        <button class="btn" onclick="copyLink()">Copy link</button>
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="{{ url_for('student_page', phien_id=session_info.phien_id) }}" target="_blank">Mở trang sinh viên</a>
+        <a class="btn btn-secondary" href="{{ url_for('download_attendance', phien_id=session_info.phien_id) }}">Tải CSV điểm danh</a>
+        <a class="btn btn-secondary" href="{{ url_for('download_summary', phien_id=session_info.phien_id) }}">Tải CSV tổng kết</a>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Dữ liệu điểm danh gần nhất</h2>
+    {% if rows %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Mã nhập</th>
+                    <th>Mã nhận diện</th>
+                    <th>Họ tên</th>
+                    <th>Loại</th>
+                    <th>Kết quả</th>
+                    <th>Độ tin cậy</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows|reverse %}
+                <tr>
+                    <td>{{ row.thoi_gian }}</td>
+                    <td>{{ row.ma_sinh_vien_nhap }}</td>
+                    <td>{{ row.ma_sinh_vien_nhan_dien }}</td>
+                    <td>{{ row.ho_ten }}</td>
+                    <td>{{ row.loai_kiem_tra }}</td>
+                    <td>{{ row.ket_qua }}</td>
+                    <td>{{ row.do_tin_cay }}</td>
+                    <td>{{ row.ghi_chu }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>Chưa có dữ liệu điểm danh.</p>
+    {% endif %}
+</section>
+
+<script>
+function copyLink() {
+    const input = document.getElementById("studentLink");
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value);
+    alert("Đã copy link điểm danh.");
+}
+</script>
+
+{% endblock %}

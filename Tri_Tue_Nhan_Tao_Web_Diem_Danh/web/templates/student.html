@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card student-card">
+    <h2>Trang điểm danh sinh viên</h2>
+
+    <div class="info-grid">
+        <div><b>Môn:</b> {{ session_info.mon_hoc }}</div>
+        <div><b>Lớp:</b> {{ session_info.lop }}</div>
+        <div><b>Trạng thái:</b> {{ status }}</div>
+        <div><b>Hạn điểm danh đầu giờ:</b> {{ checkin_deadline }}</div>
+        <div><b>Kết thúc:</b> {{ end_time }}</div>
+    </div>
+
+    <div class="student-form">
+        <label>
+            Mã sinh viên
+            <input type="text" id="maSinhVien" placeholder="Ví dụ: 24174600072 hoặc SV001">
+        </label>
+
+        <label>
+            Loại xác nhận
+            <select id="loaiKiemTra">
+                <option value="dau_gio">Điểm danh đầu giờ</option>
+                <option value="dinh_ky">Xác nhận đang học / kiểm tra định kỳ</option>
+            </select>
+        </label>
+
+        <div class="challenge-box">
+            Yêu cầu chống điểm danh hộ: <b id="challengeText">{{ challenge }}</b>
+        </div>
+
+        <div class="camera-area">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+        </div>
+
+        <div class="actions">
+            <button class="btn" onclick="startCamera()">Mở camera</button>
+            <button class="btn btn-secondary" onclick="sendAttendance()">Xác nhận điểm danh</button>
+            <button class="btn btn-light" onclick="stopCamera()">Dừng camera</button>
+        </div>
+
+        <div id="resultBox" class="result-box">
+            Chưa gửi điểm danh.
+        </div>
+    </div>
+</section>
+
+<script>
+const VERIFY_URL = "{{ url_for('api_verify', phien_id=session_info.phien_id) }}";
+</script>
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+
+{% endblock %}

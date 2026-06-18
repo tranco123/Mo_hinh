@@ -1,0 +1,20 @@
+MÔ TẢ HƯỚNG PHÁT TRIỂN WEB ĐIỂM DANH ONLINE
+
+Dạ, nhóm em phát triển hệ thống nhận diện khuôn mặt hiện tại thành web điểm danh online.
+Giáo viên có thể tạo phiên học, thiết lập thời lượng tiết học 45 phút và tùy chỉnh thời gian điểm danh đầu giờ, ví dụ 10 phút.
+Sau khi tạo phiên học, hệ thống sinh ra một đường link. Giáo viên gửi link đó cho sinh viên.
+Sinh viên chỉ cần mở link bằng trình duyệt, nhập mã sinh viên, cho phép camera và bấm xác nhận điểm danh.
+
+Để chống điểm danh hộ, hệ thống không chỉ dựa vào mã sinh viên nhập vào mà còn nhận diện khuôn mặt.
+Nếu mã sinh viên nhập không khớp với khuôn mặt nhận diện, hệ thống ghi trạng thái "Sai người".
+Nếu phát hiện nhiều khuôn mặt trong khung hình, hệ thống ghi cảnh báo "Nghi vấn nhiều khuôn mặt".
+Ngoài ra, hệ thống không ghi trùng điểm danh đầu giờ trong cùng một phiên học.
+
+Trong quá trình học, hệ thống có thể kiểm tra định kỳ, ví dụ ở phút 25 của tiết học 45 phút.
+Sinh viên sẽ được yêu cầu nhìn vào camera để xác nhận vẫn đang tham gia học.
+Kết quả điểm danh đầu giờ và các lần kiểm tra định kỳ được lưu vào CSV để giáo viên tổng hợp cuối buổi.
+
+Bản web này sử dụng lại cấu trúc dữ liệu của repo cũ:
+- Ảnh sinh viên trong data/faces
+- Model ONNX trong models/onnx
+- Database khuôn mặt trong models/database/face_database.npz

@@ -1,0 +1,76 @@
+HƯỚNG DẪN GHÉP WEB ĐIỂM DANH VÀO REPO GITHUB CỦA BẠN
+
+Repo của bạn trên GitHub đang có cấu trúc:
+- data/faces
+- models/onnx
+- models/database
+- src/build_database.py
+- download_models.py
+- attendance
+
+Bản này đã làm đúng theo cấu trúc đó.
+
+CÁCH DÙNG NHANH NHẤT
+
+1. Giải nén file ZIP này.
+
+2. Copy toàn bộ file/thư mục trong thư mục Tri_Tue_Nhan_Tao_Web_Diem_Danh
+   vào thư mục repo cũ của bạn.
+
+3. Chạy bản cơ bản trước:
+   CHAY_WEB_CO_BAN.bat
+
+4. Mở:
+   http://127.0.0.1:5000
+
+5. Khi web đã chạy ổn, chạy bản nhận diện đầy đủ:
+   CHAY_WEB_NHAN_DIEN_DAY_DU.bat
+
+CÁCH TẠO DATABASE TỪ ẢNH CŨ
+
+1. Đặt ảnh sinh viên vào:
+   data/faces/MA_SINH_VIEN/
+
+Ví dụ:
+   data/faces/24174600072/1.jpg
+   data/faces/24174600072/2.jpg
+
+2. Tải model:
+   python download_models.py
+
+3. Tạo database:
+   python build_database_web.py
+
+Hoặc dùng file cũ của repo:
+   python src/build_database.py
+
+4. Kiểm tra file:
+   models/database/face_database.npz
+
+5. Mở web, bấm "Tải lại model/database".
+
+LƯU Ý VỀ MÃ SINH VIÊN
+
+Tên thư mục trong data/faces nên trùng với mã sinh viên sinh viên nhập trên web.
+Ví dụ nếu sinh viên nhập:
+   24174600072
+
+thì thư mục ảnh nên là:
+   data/faces/24174600072/
+
+CHỨC NĂNG WEB
+
+- Thầy tạo phiên học.
+- Tùy chỉnh tiết học 45 phút.
+- Tùy chỉnh điểm danh đầu giờ 10 phút.
+- Sinh link điểm danh.
+- Sinh viên mở link, không cần tải phần mềm.
+- Mở camera trên web.
+- Nhận diện khuôn mặt bằng YuNet + SFace nếu có đủ model/database.
+- Chống điểm danh hộ:
+  + Mã nhập phải khớp khuôn mặt nhận diện.
+  + Nếu nhiều khuôn mặt thì cảnh báo.
+  + Không ghi trùng đầu giờ trong cùng phiên học.
+- Kiểm tra định kỳ trong buổi học.
+- Xuất CSV điểm danh.
+- Xuất CSV tổng kết.

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Web điểm danh online" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Web điểm danh online bằng nhận diện khuôn mặt</h1>
+            <p>Gắn theo repo GitHub: data/faces + models/onnx + models/database</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="btn btn-light">Trang giáo viên</a>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        Nhóm 2 - Đồ án nhận diện khuôn mặt phục vụ điểm danh sinh viên
+    </footer>
+</body>
+</html>
